@@ -608,18 +608,40 @@
       "keywords": ["oreo", "login", "shellapp", "uat", "browser"]
     },
     {
-      "id": "open-Daily_Log_Track.json",
-      "label": "open Daily_Log_Track.json",
-      "action": {
-        "actionType": "desktopAppActions",
-        "operation": "openFile",
-        "appIdentifier": "Notepad++",
-        "fileTitle": "",
-        "filePath": "",
-        "focusThisWinIfMainOverideALlows": true
-      },
+      "id": "group-cybage-generic",
+      "label": "Cybage generic",
       "context": [],
-      "keywords": ["open file json", "notepad++", "daily log track"]
+      "keywords": ["cybage generic"],
+      "children": [
+        {
+          "id": "open-Daily_Log_Track_json",
+          "label": "Open Daily_Log_Track.json",
+          "action": {
+            "actionType": "desktopAppActions",
+            "operation": "openFile",
+            "appIdentifier": "Notepad++",
+            "fileTitle": "",
+            "filePath": "",
+            "focusThisWinIfMainOverideALlows": true
+          },
+          "context": [],
+          "keywords": ["open file json", "notepad++", "daily log track"]
+        },
+        {
+          "id": "open-KK_Appraisal_RefData_Cybage",
+          "label": "Open KK_Appraisal_RefData_Cybage",
+          "action": {
+            "actionType": "browserActions",
+            "operation": "openOrFocusByTitle",
+            "appIdentifier": "Google Chrome",
+            "multiWinIdentifier": "",
+            "filePath": "",
+            "fileTitle": ""
+          },
+          "context": ["browser__specific"],
+          "keywords": ["open file excel", "google chrome", "KK_Appraisal_RefData_Cybage"]
+        }
+      ]
     },
     {
       "id": "group-clipboard",
