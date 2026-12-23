@@ -1,6 +1,7 @@
 {
   "localConfig": {
-    "LOCAL_SEARCH_ACTIONS_PATH": "%USERPROFILE%\\__cyk\\ahk\\ReCtrl\\localSearchActions.json"
+    "LOCAL_SEARCH_ACTIONS_PATH": "%USERPROFILE%\\__cyk\\ahk\\ReCtrl\\localSearchActions.json",
+    "LOCAL_LOGIN_DEPENDENCY_PATH": ""
   },
   "searchConfig": {
     "DEFAULT_RECENT_LIMIT": 10,
@@ -8,6 +9,63 @@
     "TYPING_RESPECTS_CONTEXT": false,
     "RECENTS_RESPECTS_CONTEXT": false,
     "FOCUS_OVERRIDE_ALLOWED_BY_INDIVIDUAL_TASK": false
+  },
+  "reusables": {
+    "reusable__oreo-login-shellapp": {
+      "operation": "login",
+      "loginSteps": [
+        {
+          "note": "enter tenantId",
+          "waitMs_maxTimeForFieldToShowUp": 3000,
+          "waitMs_afterAction": 200,
+          "skippable": false,
+          "messageChannel": "show-in-notification",
+          "fieldIdentifier": { "type": "input", "key": "id", "value": "login-tenant-input" },
+          "fieldValueFromKeyInLoginDependency": "tenantId",
+          "fieldAction": "textfieldEntry"
+        },
+        {
+          "note": "click Sign In (tenant)",
+          "waitMs_maxTimeForFieldToShowUp": 3500,
+          "waitMs_afterAction": 2000,
+          "skippable": false,
+          "messageChannel": "show-in-notification",
+          "fieldIdentifier": { "type": "button", "key": "containsText", "value": "Sign In" },
+          "fieldValueFromKeyInLoginDependency": "NA",
+          "fieldAction": "click"
+        },
+        {
+          "note": "enter username",
+          "waitMs_maxTimeForFieldToShowUp": 10000,
+          "waitMs_afterAction": 200,
+          "skippable": false,
+          "messageChannel": "show-in-notification",
+          "fieldIdentifier": { "type": "input", "key": "id", "value": "username" },
+          "fieldValueFromKeyInLoginDependency": "username",
+          "fieldAction": "textfieldEntry"
+        },
+        {
+          "note": "enter password",
+          "waitMs_maxTimeForFieldToShowUp": 3000,
+          "waitMs_afterAction": 200,
+          "skippable": false,
+          "messageChannel": "show-in-notification",
+          "fieldIdentifier": { "type": "input", "key": "id", "value": "password" },
+          "fieldValueFromKeyInLoginDependency": "password",
+          "fieldAction": "textfieldEntry"
+        },
+        {
+          "note": "click Sign In (credentials)",
+          "waitMs_maxTimeForFieldToShowUp": 3000,
+          "waitMs_afterAction": 500,
+          "skippable": false,
+          "messageChannel": "show-in-notification",
+          "fieldIdentifier": { "type": "button", "key": "containsText", "value": "Sign In" },
+          "fieldValueFromKeyInLoginDependency": "NA",
+          "fieldAction": "click"
+        }
+      ]
+    }
   },
   "searchOptions": [
     {
@@ -169,6 +227,16 @@
           "keywords": ["demos", "tips", "demo", "temporary", "message"],
           "children": [
             {
+              "id": "desktop-app-tip",
+              "label": "Tip",
+              "action": {
+                "actionType": "desktopAppActions",
+                "operation": "showTip"
+              },
+              "context": [],
+              "keywords": ["tip", "desktop", "app", "details", "info"]
+            },
+            {
               "id": "browser-demo",
               "label": "Browser tip",
               "action": {
@@ -274,7 +342,7 @@
         },
         {
           "id": "open-ms-teams",
-          "label": "MS Teams",
+          "label": "Open MS-Teams",
           "action": {
             "actionType": "desktopAppActions",
             "operation": "openOrFocus",
@@ -286,6 +354,21 @@
           },
           "context": [],
           "keywords": ["teams", "ms", "chat", "open", "app"]
+        },
+        {
+          "id": "open-ms-onenote",
+          "label": "Open MS-OneNote",
+          "action": {
+            "actionType": "desktopAppActions",
+            "operation": "openOrFocus",
+            "appIdentifier": "OneNote",
+            "multiWinIdentifier": "",
+            "fileTitle": "",
+            "filePath": "%ProgramFiles%\\Microsoft Office\\root\\Office16\\ONENOTE.EXE",
+            "focusThisWinIfMainOverideALlows": true
+          },
+          "context": [],
+          "keywords": ["onenote", "ms", "open", "app"]
         }
       ]
     },
@@ -327,19 +410,34 @@
       "context": ["browser__specific"],
       "keywords": ["open", "oreo", "jiraTicket", "browser", "jira"]
     },
+    
     {
-      "id": "open-oreo-scrumBoard",
-      "label": "Oreo scrumBoard",
+      "id": "open-oreo-release-plan",
+      "label": "Oreo release plan",
       "action": {
         "actionType": "browserActions",
         "operation": "openOrFocusByTitle",
-        "appIdentifier": "Google Chrome",
+        "appIdentifier": "Microsoft Edge",
         "multiWinIdentifier": "",
         "filePath": "",
         "fileTitle": ""
       },
       "context": ["browser__specific"],
-      "keywords": ["open", "oreo", "scrumBoard", "sprintBoard", "browser", "jira"]
+      "keywords": ["open", "oreo", "release", "timeline", "browser"]
+    },
+    {
+      "id": "open-oreo-release-notes",
+      "label": "Oreo release notes",
+      "action": {
+        "actionType": "browserActions",
+        "operation": "openOrFocusByTitle",
+        "appIdentifier": "Microsoft Edge",
+        "multiWinIdentifier": "",
+        "filePath": "",
+        "fileTitle": ""
+      },
+      "context": ["browser__specific"],
+      "keywords": ["open", "oreo", "release notes", "browser"]
     },
     {
       "id": "open-oreo-roadmap-PI3.26",
@@ -370,6 +468,20 @@
       "keywords": ["open", "oreo", "roadmap PI4.26", "browser", "jira"]
     },
     {
+      "id": "open-oreo-scrumBoard",
+      "label": "Oreo scrumBoard",
+      "action": {
+        "actionType": "browserActions",
+        "operation": "openOrFocusByTitle",
+        "appIdentifier": "Google Chrome",
+        "multiWinIdentifier": "",
+        "filePath": "",
+        "fileTitle": ""
+      },
+      "context": ["browser__specific"],
+      "keywords": ["open", "oreo", "scrumBoard", "sprintBoard", "browser", "jira"]
+    },
+    {
       "id": "open-oreo-ATL",
       "label": "Oreo ATL",
       "action": {
@@ -382,20 +494,6 @@
       },
       "context": ["browser__specific"],
       "keywords": ["open", "oreo", "atl", "browser", "jira"]
-    },
-    {
-      "id": "open-oreo-release-plan",
-      "label": "Oreo release plan",
-      "action": {
-        "actionType": "browserActions",
-        "operation": "openOrFocusByTitle",
-        "appIdentifier": "Microsoft Edge",
-        "multiWinIdentifier": "",
-        "filePath": "",
-        "fileTitle": ""
-      },
-      "context": ["browser__specific"],
-      "keywords": ["open", "oreo", "release", "timeline", "browser"]
     },
     {
       "id": "open-oreo-tracker",
@@ -412,6 +510,20 @@
       "keywords": ["open", "oreo", "tracker", "browser"]
     },
     {
+      "id": "open-oreo-tracker-kk",
+      "label": "Oreo tracker (kk)",
+      "action": {
+        "actionType": "browserActions",
+        "operation": "openOrFocusByTitle",
+        "appIdentifier": "Google Chrome",
+        "multiWinIdentifier": "",
+        "filePath": "",
+        "fileTitle": ""
+      },
+      "context": ["browser__specific"],
+      "keywords": ["open", "oreo", "tracker", "browser", "kk"]
+    },
+    {
       "id": "open-oreo-figma-stars",
       "label": "Oreo figma stars",
       "action": {
@@ -423,14 +535,14 @@
         "fileTitle": "Figma"
       },
       "context": ["browser__specific"],
-      "keywords": ["open", "oreo", "fisgma stars", "browser"]
+      "keywords": ["open", "oreo", "figma stars", "browser"]
     },
     {
       "id": "oreo-login-shellapp-localhost",
       "label": "Oreo login shellapp localhost",
       "action": {
         "actionType": "browserActions",
-        "operation": "openOrFocusByTitleAndUrl",
+        "operation": ["openOrFocusByTitleAndUrl", "reusable__oreo-login-shellapp"],
         "appIdentifier": "Google Chrome Canary",
         "multiWinIdentifier": "",
         "filePath": "",
@@ -444,7 +556,7 @@
       "label": "Oreo login shellapp dev",
       "action": {
         "actionType": "browserActions",
-        "operation": "openOrFocusByTitleAndUrl",
+        "operation": ["openOrFocusByTitleAndUrl", "reusable__oreo-login-shellapp"],
         "appIdentifier": "Google Chrome Canary",
         "multiWinIdentifier": "",
         "filePath": "",
@@ -458,7 +570,7 @@
       "label": "Oreo login shellapp dev2",
       "action": {
         "actionType": "browserActions",
-        "operation": "openOrFocusByTitleAndUrl",
+        "operation": ["openOrFocusByTitleAndUrl", "reusable__oreo-login-shellapp"],
         "appIdentifier": "Google Chrome Canary",
         "multiWinIdentifier": "",
         "filePath": "",
@@ -472,7 +584,7 @@
       "label": "Oreo login shellapp ist",
       "action": {
         "actionType": "browserActions",
-        "operation": "openOrFocusByTitleAndUrl",
+        "operation": ["openOrFocusByTitleAndUrl", "reusable__oreo-login-shellapp"],
         "appIdentifier": "Google Chrome Canary",
         "multiWinIdentifier": "",
         "filePath": "",
@@ -486,7 +598,7 @@
       "label": "Oreo login shellapp uat",
       "action": {
         "actionType": "browserActions",
-        "operation": "openOrFocusByTitleAndUrl",
+        "operation": ["openOrFocusByTitleAndUrl", "reusable__oreo-login-shellapp"],
         "appIdentifier": "Google Chrome Canary",
         "multiWinIdentifier": "",
         "filePath": "",
@@ -494,6 +606,42 @@
       },
       "context": ["browser__specific"],
       "keywords": ["oreo", "login", "shellapp", "uat", "browser"]
+    },
+    {
+      "id": "group-cybage-generic",
+      "label": "Cybage generic",
+      "context": [],
+      "keywords": ["cybage generic"],
+      "children": [
+        {
+          "id": "open-Daily_Log_Track_json",
+          "label": "Open Daily_Log_Track.json",
+          "action": {
+            "actionType": "desktopAppActions",
+            "operation": "openFile",
+            "appIdentifier": "Notepad++",
+            "fileTitle": "",
+            "filePath": "",
+            "focusThisWinIfMainOverideALlows": true
+          },
+          "context": [],
+          "keywords": ["open file json", "notepad++", "daily log track"]
+        },
+        {
+          "id": "open-KK_Appraisal_RefData_Cybage",
+          "label": "Open KK_Appraisal_RefData_Cybage",
+          "action": {
+            "actionType": "browserActions",
+            "operation": "openOrFocusByTitle",
+            "appIdentifier": "Google Chrome",
+            "multiWinIdentifier": "",
+            "filePath": "",
+            "fileTitle": ""
+          },
+          "context": ["browser__specific"],
+          "keywords": ["open file excel", "google chrome", "KK_Appraisal_RefData_Cybage"]
+        }
+      ]
     },
     {
       "id": "group-clipboard",

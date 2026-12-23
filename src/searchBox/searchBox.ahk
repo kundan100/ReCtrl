@@ -13,9 +13,13 @@
 #Include actions\browser\browserTabs.ahk
 #Include actions\browser\browserLaunch.ahk
 #Include actions\browser\browserDetails.ahk
+#Include actions\browser\browserLoginUia.ahk
+#Include actions\browser\browserLogin.ahk
 #Include actions\browser\browserActions.ahk
 #Include actions\desktopApp\desktopAppWindows.ahk
 #Include actions\desktopApp\desktopAppLaunch.ahk
+#Include actions\desktopApp\desktopAppDetails.ahk
+#Include actions\desktopApp\desktopAppTip.ahk
 #Include actions\desktopApp\desktopAppActions.ahk
 #Include guiNative\searchBoxGuiNative.ahk
 #Include searchBoxHandler.ahk
